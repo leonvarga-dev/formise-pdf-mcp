@@ -125,6 +125,15 @@ node bin/formise-pdf-mcp.js strip-scripts ./untrusted.pdf ./untrusted.sanitized.
 - Supports `initialize`, `notifications/initialized`, `ping`, `tools/list`, and `tools/call`.
 - Never writes logs to `stdout` (keeps JSON-RPC framing clean).
 
+## Glama MCP Server Listing
+
+[![Formise PDF MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/leonvarga-dev/formise-pdf-mcp/badges/card.svg)](https://glama.ai/mcp/servers/leonvarga-dev/formise-pdf-mcp)
+
+View [Formise PDF MCP on Glama](https://glama.ai/mcp/servers/leonvarga-dev/formise-pdf-mcp) to:
+
+- browse the server's tools and check its quality score
+- test the server online using [MCP Inspector](https://glama.ai/mcp/inspector)
+
 ## License
 
 MIT — see [LICENSE](./LICENSE).
