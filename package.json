@@ -1,0 +1,48 @@
+{
+  "name": "formise-pdf-mcp",
+  "version": "1.0.0",
+  "description": "Zero-dependency, 100% local MCP server and CLI for PDF diagnostics: Dynamic XFA ('Please wait...') detection, redaction leak checks (SSN/TCKN/CPF/email/phone), portal size limits, and script sanitization.",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "bin": {
+    "formise-pdf-mcp": "./bin/formise-pdf-mcp.js"
+  },
+  "scripts": {
+    "start": "node ./bin/formise-pdf-mcp.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "pdf",
+    "xfa",
+    "redaction",
+    "privacy",
+    "security",
+    "zero-upload",
+    "pii"
+  ],
+  "author": "Leon Varga",
+  "license": "MIT",
+  "homepage": "https://formise.app/tools",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/leonvarga-dev/formise-pdf-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/leonvarga-dev/formise-pdf-mcp/issues"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "LICENSE",
+    "README.md"
+  ]
+}
