@@ -70,6 +70,9 @@ const URI_NEUTRALIZE = {
   pattern: /\/URI(?![A-Za-z0-9_])/g,
 };
 
+export const MAX_PDF_BYTES = 25 * 1024 * 1024; // 25 MB hard cap
+export const MAX_INFLATE_BYTES = 8 * 1024 * 1024; // 8 MB per FlateDecode stream (anti-zip-bomb)
+
 /**
  * Load a PDF from either a local file path or a base64 string.
  * Everything stays strictly on the local machine.
@@ -82,11 +85,21 @@ export async function loadPdfBuffer({ path: filePath, base64 } = {}) {
   let source;
   if (filePath) {
     const resolved = path.resolve(filePath);
+    const stat = await fs.stat(resolved);
+    if (stat.size > MAX_PDF_BYTES) {
+      throw new Error(`Input (${resolved}) exceeds maximum allowed size of ${MAX_PDF_BYTES} bytes.`);
+    }
     buffer = await fs.readFile(resolved);
     source = resolved;
   } else {
     const cleaned = String(base64).replace(/^data:application\/pdf;base64,/, '').trim();
+    if (cleaned.length > Math.ceil((MAX_PDF_BYTES * 4) / 3) + 16) {
+      throw new Error(`Base64 PDF input exceeds maximum allowed size of ${MAX_PDF_BYTES} bytes.`);
+    }
     buffer = Buffer.from(cleaned, 'base64');
+    if (buffer.length > MAX_PDF_BYTES) {
+      throw new Error(`Decoded PDF input exceeds maximum allowed size of ${MAX_PDF_BYTES} bytes.`);
+    }
     source = '<base64>';
   }
 
@@ -173,11 +186,11 @@ function decodeStreamBytes(buffer, streamInfo) {
   const isFlate = /\/FlateDecode(?![A-Za-z0-9_])/.test(dict);
   if (isFlate) {
     try {
-      const inflated = zlib.inflateSync(raw);
+      const inflated = zlib.inflateSync(raw, { maxOutputLength: MAX_INFLATE_BYTES });
       return { text: inflated.toString('latin1'), decompressed: true, skipped: false };
     } catch {
       try {
-        const inflatedRaw = zlib.inflateRawSync(raw);
+        const inflatedRaw = zlib.inflateRawSync(raw, { maxOutputLength: MAX_INFLATE_BYTES });
         return { text: inflatedRaw.toString('latin1'), decompressed: true, skipped: false };
       } catch {
         return { text: '', decompressed: false, skipped: false };
