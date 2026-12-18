@@ -1,5 +1,7 @@
 # formise-pdf-mcp
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-leonvarga-dev-formise-pdf-mcp-8c302e65/badge.svg)](https://www.tensorblock.co/mcp/servers/github-leonvarga-dev-formise-pdf-mcp-8c302e65)
+
 Zero-dependency, **100% local (zero-upload)** Model Context Protocol (MCP) server and CLI for PDF diagnostics and safety checks:
 
 - **`inspect_pdf`** — Exact byte size vs. common government/portal caps (`500 KB`, `1 MB`, `2 MB`, `6 MB USCIS`), page count estimate, AcroForm field detection, **Dynamic XFA (`"Please wait... If this message is not eventually replaced"`) detection**, and active script auditing (`/JavaScript`, `/JS`, `/OpenAction`, `/AA`, `/Launch`, `/SubmitForm`, `/URI`).
